@@ -162,12 +162,14 @@ def main():
             out.append(f"{cnt} {tot}")
             continue
         heap = []
+        push = heappush
+        pop = heappop
         for h in hubs:
             if dist[h]:
                 dist[h] = 0
-                heappush(heap, h)
+                push(heap, h)
         while heap:
-            x = heappop(heap)
+            x = pop(heap)
             d = x >> 13
             u = x & 8191
             if d != dist[u]:
@@ -182,7 +184,7 @@ def main():
                 v = lst[i + 1]
                 if nd < dist[v]:
                     dist[v] = nd
-                    heappush(heap, (nd << 13) | v)
+                    push(heap, (nd << 13) | v)
         out.append(f"{cnt} {tot}")
     with open(out_dir + "/" + name[:-3] + ".out", "w") as fh:
         fh.write("\n".join(out) + "\n")
